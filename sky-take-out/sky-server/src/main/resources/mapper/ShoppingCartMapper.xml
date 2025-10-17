@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.ShoppingCartMapper">
+    <select id="list" parameterType="shoppingCart" resultType="shoppingCart">
+        select * from shopping_cart
+        <where>
+            <if test="userId != null">
+                user_id = #{userId}
+            </if>
+            <if test="dishId != null">
+                and dish_id = #{dishId}
+            </if>
+            <if test="setmealId != null">
+                and setmeal_id = #{setmealId}
+            </if>
+            <if test="dishFlavor != null">
+                and dish_flavor = #{dishFlavor}
+            </if>
+        </where>
+    </select>
+
+    <update id="update" parameterType="shoppingCart">
+        update shopping_cart
+        <set>
+            <if test="number != null">
+                number = #{number}
+            </if>
+            <if test="amount != null">
+                amount = #{amount}
+            </if>
+        </set>
+    </update>
+
+    <insert id="insert" parameterType="shoppingCart">
+        insert into shopping_cart (name, image, user_id, dish_id, setmeal_id, dish_flavor, number, amount, create_time)
+        VALUES (#{name},#{image},#{userId},#{dishId},#{setmealId},#{dishFlavor},#{number},#{amount},#{createTime})
+    </insert>
+
+    <!--
+        清空购物测，确实只需要userId,但是如果是要具体删除某个菜品的数量，就需要传这么多关键性参数
+        SQL语句要具有通用性。能具体删除也能清除
+    -->
+    <delete id="delete" parameterType="shoppingCart">
+        delete from shopping_cart
+       <where>
+           <if test="userId != null">
+               user_id = #{userId}
+           </if>
+            <if test="dishId != null">
+                and dish_id = #{dishId}
+            </if>
+            <if test="dishFlavor != null">
+                and dish_flavor = #{dishFlavor}
+            </if>
+            <if test="setmealId != null">
+                and setmealId = #{setmealId}
+            </if>
+       </where>
+    </delete>
+
+    <insert id="insertBatch" parameterType="list">
+        insert into shopping_cart
+        (name, image, user_id, dish_id, setmeal_id, dish_flavor,number, amount, create_time)
+        values
+        <foreach collection="shoppingCarts" item="sc" separator=",">
+            (#{sc.name},#{sc.image},#{sc.userId},#{sc.dishId},#{sc.setmealId},#{sc.dishFlavor},#{sc.number},#{sc.amount},#{sc.createTime})
+        </foreach>
+    </insert>
+</mapper>

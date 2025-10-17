@@ -1,0 +1,21 @@
+# IntelliJ IDEA
+/.idea/
+*.iml
+*.ipr
+*.iws
+*.log
+*.tmp
+*.cache
+.DS_Store
+
+# Maven build output
+/target/
+
+# 如果你的项目里还有子模块或多项目 build 产物也忽略
+sky-take-out/sky-server/target/
+
+# 忽略本地敏感配置（写具体路径或用通配符）
+/sky-take-out/sky-server/src/main/resources/application-dev.yml
+/sky-take-out/sky-server/src/main/resources/application.yml
+# 或者忽略所有 application-*.yml（小心：会忽略所有此类文件）
+# /sky-take-out/sky-server/src/main/resources/application-*.yml
